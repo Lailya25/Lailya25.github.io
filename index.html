@@ -224,6 +224,22 @@ dialog[open] .md{animation:pop .38s cubic-bezier(.2,.9,.3,1.15)}
 footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.feat{display:grid;gap:22px;margin-bottom:34px}
+.feat .pj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:250px}
+
+.feat .pj .thumb{height:auto;min-height:250px;border-bottom:0;border-right:1px solid var(--line);background-size:contain;background-color:#fff;background-repeat:no-repeat;background-position:center}
+
+.feat .pj .bd{padding:28px 32px;justify-content:center;position:relative}
+.feat .pj h3{font-size:28px}
+.feat .pj p{font-size:16px;max-width:520px}
+.pj .bd .open{position:static;opacity:1;transform:none;margin-top:14px;font-weight:500;padding:0;background:none}
+.feat .pj .bd .num{position:absolute;right:22px;top:16px;font-size:48px}
+.more-h{font-size:22px;margin:0 0 16px}
+#pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pgrid .pj .thumb{height:200px}
+@media(max-width:760px){#pgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.feat .pj,.feat .pj:nth-child(even){grid-template-columns:1fr}.feat .pj .thumb{min-height:190px}}
 </style>
 </head>
 <body>
@@ -331,6 +347,8 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
   <div class="sec-h"><h2>Projects</h2><span class="rule"></span></div>
   <p class="lead">Click a project to open its case study: question, data, method, result, key plot and code.</p>
   <div class="fbar" id="fbar"></div>
+  <div class="feat" id="pfeat"></div>
+  <h3 class="more-h">More projects</h3>
   <div class="projects" id="pgrid"></div>
 </div></section>
 
@@ -459,11 +477,13 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ---- projects ---- */
-const grid=document.getElementById('pgrid');
-grid.innerHTML=P.map((p,i)=>`<article class="card pj" tabindex="0" data-id="${p.id}" data-skills="${p.skills.join(' ')}">
-  <div class="thumb" style="background-image:url('${p.thumb}')"><span class="num">0${i+1}</span></div>
-  <div class="bd"><div class="tag">${p.tag}</div><h3>${p.title}</h3><p>${p.short}</p><div class="meta">${p.meta.map(m=>`<span>${m}</span>`).join('')}</div></div><span class="open">open case study →</span></article>`).join('');
-grid.querySelectorAll('.pj').forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);
+const grid=document.getElementById('pgrid'),feat=document.getElementById('pfeat');
+const card=(p,i,big)=>`<article class="card pj" tabindex="0" data-id="${p.id}" data-skills="${p.skills.join(' ')}">
+  <div class="thumb" style="background-image:url('${p.thumb}')">${big?'':`<span class="num">0${i+1}</span>`}</div>
+  <div class="bd">${big?`<span class="num">0${i+1}</span>`:''}<div class="tag">${p.tag}</div><h3>${p.title}</h3><p>${p.short}</p><div class="meta">${p.meta.map(m=>`<span>${m}</span>`).join('')}</div>${big?'<span class="open">Open case study →</span>':''}</div>${big?'':'<span class="open">open case study →</span>'}</article>`;
+feat.innerHTML=P.slice(0,3).map((p,i)=>card(p,i,true)).join('');
+grid.innerHTML=P.slice(3).map((p,i)=>card(p,i+3,false)).join('');
+document.querySelectorAll('.pj').forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);
   el.onclick=e=>{const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';el.appendChild(s);setTimeout(()=>s.remove(),800);setTimeout(()=>openP(p),170)};
   el.onkeydown=e=>{if(e.key==='Enter')openP(p)}});
 
@@ -503,7 +523,7 @@ function initThr(){const r=document.getElementById('thrR'),pts=document.getEleme
 /* ---- skill → filtered projects ---- */
 const fbar=document.getElementById('fbar');
 function setFilter(k,label){
-  const cards=grid.querySelectorAll('.pj');
+  const cards=document.querySelectorAll('.pj');
   if(!k){cards.forEach(c=>c.classList.remove('dim'));fbar.innerHTML='';return}
   let n=0;cards.forEach(c=>{const has=c.dataset.skills.split(' ').includes(k);c.classList.toggle('dim',!has);n+=has});
   fbar.innerHTML=`Showing ${n} project${n!==1?'s':''} that use <span class="chip">${label}</span> <button class="x" id="clr">show all</button>`;
