@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lailya Mukhambetova · Portfolio</title>
+<meta name="description" content="Lailya Mukhambetova, Statistics and Data Science student at SDU: projects, skills and certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, curious, a little playful
+   IDEA: a rainy evening window: the hero is the glass, everything else is the room
+   PICTURE: live rain over the hero, with storm and umbrella
+   COLOUR and TYPE: white with a cool blue tint, deep ink, one blue accent; Fraunces + Inter
+   LAYOUT: tabbed views; hero band full width, content max 1120px */
+:root{
+  --bg:#eef2f6; --bg2:#e3e9f0; --card:#ffffff; --line:#d8e0e9; --ink:#1b2533; --soft:#4a5769; --muted:#7a8798;
+  --blue:#3b5f93; --blue-d:#2b4670; --blue2:#e5ecf4; --sky1:#e2e8f0; --sky2:#c9d3df;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,#f5f7fa 60%,var(--bg) 100%);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:#eef2f6e0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-size:21px;color:var(--ink);margin-right:auto}
+.logo b{color:var(--blue)}
+.logo:hover{text-decoration:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{padding:8px 14px;border-radius:999px;color:var(--soft);font-size:15px;transition:.2s}
+.tabs a:hover{background:var(--blue2);text-decoration:none;color:var(--ink)}
+.tabs a.on{background:var(--ink);color:#fff}
+@media(max-width:640px){nav .wrap{padding:8px 16px}.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs a{flex:none}}
+
+.view{display:none;animation:in .5s ease}
+.view.on{display:block}
+.view>.wrap{padding-top:60px;padding-bottom:90px}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.sec-h .n{font-family:var(--mono);color:var(--blue);font-size:14px}
+.sec-h h2{font-size:clamp(32px,4.5vw,46px);margin:0;font-weight:400}
+.sec-h .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.lead{color:var(--soft);font-size:18px;max-width:660px;margin:0 0 34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px #1a2a4a08}
+
+/* HERO with rain */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 64px);display:flex;align-items:center;background:linear-gradient(170deg,#f1f4f8 0%,var(--sky1) 55%,var(--sky2) 100%);transition:background 1s;border-bottom:1px solid var(--line)}
+.hero.storm{background:linear-gradient(170deg,#d9dfe7 0%,#bcc7d4 55%,#a3b1c2 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .08s}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:40px;padding-bottom:100px;pointer-events:none}
+.hero .wrap a,.hero .wrap button{pointer-events:auto}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--blue-d);letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-weight:400;font-size:clamp(40px,6.5vw,76px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.015em}
+.hero h1 .sub{display:block;font-family:var(--sans);font-weight:400;font-size:clamp(19px,2.2vw,25px);color:var(--blue-d);letter-spacing:0;margin-top:14px;line-height:1.35}
+.hstats{display:flex;flex-wrap:wrap;gap:0;margin:30px 0 0;border-top:1px solid #b9c5d4;max-width:760px}
+.hstats div{flex:1 1 150px;padding:14px 18px 0 0}
+.hstats b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--ink)}
+.hstats span{font-size:13px;color:var(--soft)}
+.cur{display:inline-block;width:9px;height:1.1em;background:var(--blue);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{max-width:600px;font-size:18px;color:var(--soft);margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 15px var(--sans);cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--ink);text-decoration:none;transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:#25324a}
+.wx{position:absolute;left:24px;bottom:22px;z-index:3;display:flex;gap:4px;padding:5px;border-radius:999px;background:#ffffffc7;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.wx button{background:transparent;border:0;color:var(--soft);font:13px var(--sans);padding:7px 13px;border-radius:999px;cursor:pointer;min-height:34px}
+.wx button:hover{color:var(--ink)}
+.wx button.on{background:var(--ink);color:#fff}
+.hint{display:none}
+@media(max-width:700px){.hint{display:none}}
+.hero.umb{cursor:none}
+
+/* home tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{padding:22px;color:var(--ink);transition:.25s;display:block}
+.tile:hover{text-decoration:none;border-color:var(--blue);transform:translateY(-4px);box-shadow:0 14px 30px #3b5f931a}
+.tile .n{font-family:var(--mono);color:var(--blue);font-size:12px}
+.tile b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;margin:6px 0 4px}
+.tile span{color:var(--muted);font-size:14px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about .main{padding:30px}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.me img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 6px 18px #3b5f9322}
+.me .nm{font-family:var(--serif);font-size:22px}
+.me .lc{font-size:14px;color:var(--muted)}
+.about p{color:var(--soft);font-size:17px;margin:0 0 15px}
+.quote{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4;color:var(--ink);margin:20px 0;padding:18px 22px;background:var(--blue2);border-left:3px solid var(--blue);border-radius:4px 14px 14px 4px}
+.facts{padding:26px}
+.facts dl{margin:0;display:grid;gap:16px}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:0;font-size:16px}
+/* the pawn's path: tiny and quiet */
+.path{display:flex;align-items:center;justify-content:space-between;width:150px;margin-top:6px;cursor:default;position:relative}
+.path i{width:3px;height:3px;border-radius:50%;background:#c3cde0;font-style:normal}
+.path .pc{position:absolute;left:0;top:-2px;font-size:12px;line-height:1;color:#7d8899;width:12px;text-align:center;transition:transform .35s ease;background:#fff}
+.path .q{font-size:12px;line-height:1;color:#bcc5d1;transition:color .4s}
+.path .s{width:12px}
+.path.done .q{color:var(--blue)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sk{padding:22px}
+.sk h3{margin:0 0 12px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:14px var(--sans);padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#f6f8fc;color:var(--ink)}
+button.chip{cursor:pointer;transition:.2s;border-color:#c9d6ee;background:#eef3fd}
+button.chip:hover{border-color:var(--blue);color:#fff;background:var(--blue)}
+
+/* projects */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:30px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:18px 20px}
+.stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:500;color:var(--blue)}
+.stat span{font-size:13.5px;color:var(--muted)}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;min-height:34px;font-size:14px;color:var(--soft)}
+.fbar:empty{display:none}
+.fbar .chip{background:var(--blue);border-color:var(--blue);color:#fff}
+.fbar button.x{border:0;background:none;color:var(--blue);cursor:pointer;font:inherit;text-decoration:underline}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.pj{position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,opacity .35s,filter .35s}
+.pj:hover{transform:translateY(-5px);box-shadow:0 18px 40px #3b5f931f;border-color:#b9c9ec}
+.pj.dim{opacity:.25;filter:grayscale(1);transform:scale(.98)}
+.pj .thumb{height:170px;background:#fff center/cover no-repeat;border-bottom:1px solid var(--line);position:relative}
+.pj .num{position:absolute;right:14px;top:8px;font-family:var(--serif);font-size:42px;color:#3b5f9333;line-height:1}
+.pj .top{position:absolute;left:12px;top:12px;font:500 11px var(--mono);padding:3px 8px;border-radius:6px;background:var(--ink);color:#fff}
+.pj .bd{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.pj .tag{font:12px var(--mono);color:var(--blue);margin-bottom:6px}
+.pj h3{font-size:22px;margin:0 0 8px}
+.pj p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.pj .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.pj .meta span{font-size:12px;font-family:var(--mono);color:var(--muted);background:#f1f4f9;padding:2px 8px;border-radius:6px}
+.pj .open{position:absolute;right:18px;bottom:18px;font-size:13px;color:var(--blue);opacity:0;transform:translateX(-6px);transition:.3s;background:#fff;padding-left:6px}
+.pj:hover .open{opacity:1;transform:none}
+.ripple{position:absolute;border-radius:50%;border:2px solid var(--blue);pointer-events:none;animation:rip .8s ease-out forwards}
+@keyframes rip{from{width:0;height:0;opacity:.7}to{width:420px;height:420px;opacity:0;margin:-210px 0 0 -210px}}
+.extra{margin-top:40px}
+.extra h3{font-size:22px;margin:0 0 14px}
+.extra a.card{display:block;padding:18px 20px;color:var(--ink);max-width:560px}
+.extra a.card:hover{text-decoration:none;border-color:var(--blue)}
+.extra b{font-family:var(--serif);font-weight:500;font-size:19px}
+.extra span{display:block;color:var(--soft);font-size:15px}
+
+/* modal */
+dialog{border:0;padding:0;background:transparent;max-width:min(960px,94vw);width:100%;color:var(--ink)}
+dialog::backdrop{background:#121a2670;backdrop-filter:blur(5px)}
+.md{background:#fff;border-radius:20px;max-height:90vh;overflow-y:auto}
+dialog[open] .md{animation:pop .38s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.md-body>*{opacity:0;animation:rise .5s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.md-top{padding:26px 30px 16px;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+.md-top .tag{font:12px var(--mono);color:var(--blue)}
+.md-top h3{font-size:clamp(24px,3vw,32px);margin:6px 50px 14px 0}
+.md-close{position:absolute;right:18px;top:18px;background:var(--blue2);border:0;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;color:var(--ink)}
+.md-links{display:flex;flex-wrap:wrap;gap:8px}
+.md-links a{font-size:14px;padding:7px 14px;border-radius:999px;background:var(--blue2);color:var(--blue-d)}
+.md-links a:hover{background:var(--blue);color:#fff;text-decoration:none}
+.md-body{padding:24px 30px 32px;display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+@media(max-width:760px){.md-body{grid-template-columns:1fr}.md-top,.md-body{padding-left:20px;padding-right:20px}}
+.full{grid-column:1/-1}
+.md-body h4{margin:0 0 6px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-d)}
+.md-body p{color:var(--soft);font-size:15.5px;margin:0}
+.md-body figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px}
+.md-body figure img{width:100%;display:block}
+.md-body figcaption{color:var(--muted);font-size:13.5px;padding:8px 4px 0}
+.team{font-size:14.5px;color:var(--soft);background:#f4f7fc;border:1px dashed #c9d6ee;padding:10px 14px;border-radius:10px}
+.learned{background:var(--blue2);border-radius:12px;padding:14px 16px}
+
+/* threshold widget */
+.thr{border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8faff}
+.thr input{width:100%;accent-color:var(--blue);height:28px}
+.thr .row{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+.pts{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 10px}
+.pt{width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e1e7f1;transition:.3s}
+.pt.hit{background:var(--blue);box-shadow:0 0 10px #3b5f9355}
+.pt.fa{background:transparent;border:2px dashed #d08a2c;border-radius:50%}
+.bars{display:grid;grid-template-columns:80px 1fr 48px;gap:6px 10px;align-items:center;font-size:14px}
+.bars .b{height:10px;border-radius:5px;background:#e8edf5;overflow:hidden}
+.bars .b i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.bars .b.r i{background:var(--blue)}.bars .b.f i{background:#7f98e0}
+.say{font-size:14.5px;color:var(--soft);margin-top:10px}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.cert{overflow:hidden;cursor:zoom-in;transition:.3s}
+.cert:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 40px #3b5f931f}
+.cert img{width:100%;height:190px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.cert .bd{padding:16px 18px}
+.cert h3{font:600 16px var(--sans);margin:0 0 4px}
+.cert p{margin:0;color:var(--muted);font-size:14px}
+.badge{display:inline-block;margin-top:8px;font:500 11px var(--mono);color:#fff;background:var(--blue);padding:2px 8px;border-radius:5px}
+.zoom{position:fixed;inset:0;z-index:60;background:#121a26e0;display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:90vh;border-radius:10px}
+
+/* contact */
+.contact{padding:48px 30px;text-align:center;background:linear-gradient(170deg,#fff,#eef3fd)}
+.contact h2{margin:0 0 12px;font-weight:300;font-size:clamp(34px,5vw,54px)}
+.contact h2 em{color:var(--blue);font-style:italic}
+.contact p{color:var(--soft);max-width:520px;margin:0 auto 26px}
+.contact .btns{justify-content:center}
+.addr{margin-top:18px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:70;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v3: same grey-blue as the main site, a shade darker so sections stand out ===== */
+:root{--bg:#dde4ec;--line:#c8d2de;--ink:#1b2533;--blue:#3b5f93;--blue-d:#2b4670;--blue2:#e2e9f2}
+body{background:#dde4ec}
+nav{background:#e4eaf1ec;border-bottom-color:#c8d2de}
+.tabs a.on{background:var(--ink);color:#fff}
+.tabs a:hover{background:#d0d9e4}
+.hero{background:linear-gradient(170deg,#e8edf3 0%,#cfd9e4 55%,#b3c2d3 100%)}
+.hero.storm{background:linear-gradient(170deg,#cfd8e2 0%,#b0bfcf 55%,#95a7bc 100%)}
+.hstats{border-top-color:#a3b3c6}
+.view>.wrap{padding-top:56px}
+.card{background:#fff;border-color:#c8d2de;box-shadow:0 2px 10px #1b25330f}
+#v-projects,#v-skills,#v-certificates{background:#d2dbe6}
+#v-about,#v-contact{background:#dde4ec}
+.pj{box-shadow:0 4px 16px #1b253314}
+.pj .thumb{border:2px solid var(--blue);border-radius:8px;margin:12px 12px 0;height:160px}
+.pj .num{color:#3b5f9340}
+.pj:hover{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 18px 40px #1b253322}
+.tile:hover,.cert:hover{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.pj .meta span{background:#e2e9f2;color:#2b4670}
+button.chip,a.chip{background:#e8eef6;border-color:#b9c8da;color:#2b4670;text-decoration:none}
+button.chip:hover,a.chip:hover{background:var(--blue);border-color:var(--blue);color:#fff;text-decoration:none}
+.me img{box-shadow:0 0 0 2px var(--blue)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#home">L<b>.</b>M</a>
+  <div class="tabs">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <header class="hero" id="hero">
+    <canvas id="rain" aria-hidden="true"></canvas><div class="flash" id="flash"></div>
+    <div class="wrap">
+      <div class="kicker">Statistics · Data Science · SDU</div>
+      <h1>Lailya Mukhambetova<span class="sub">Statistical modelling · Machine learning · Data engineering</span></h1>
+      <p class="intro">BSc Statistics and Data Science (3rd year), SDU. Experience in data collection through web scraping and public APIs, relational database design, and statistical analysis with regression, Bayesian methods and machine learning in Python and SQL.</p>
+      <div class="btns">
+        <a class="btn dark" href="#projects">See my projects →</a>
+        <a class="btn" href="#about">About me</a>
+        <a class="btn" href="https://www.linkedin.com/in/%D0%BB%D1%8F%D0%B9%D0%BB%D1%8F-%D0%BC%D1%83%D1%85%D0%B0%D0%BC%D0%B1%D0%B5%D1%82%D0%BE%D0%B2%D0%B0-738531419/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="hstats">
+        <div><b data-count="10000">0</b><span>papers collected via API</span></div>
+        <div><b data-count="17617">0</b><span>books scraped from two sites</span></div>
+        <div><b data-count="9105">0</b><span>patient records modelled</span></div>
+        <div><b data-count="14">0</b><span>tables in a 3NF database</span></div>
+      </div>
+    </div>
+    <div class="wx" role="toolbar" aria-label="Weather">
+      <button data-w="off">No rain</button><button data-w="drizzle" class="on">Light</button><button data-w="rain">Rain</button><button data-w="storm">Storm</button><button id="umb">Umbrella</button>
+    </div>
+    <div class="hint">click anywhere here to make a splash</div>
+  </header>
+  <div class="wrap">
+    <div class="tiles">
+      <a class="card tile" href="#about"><b>About</b><span>Who I am and where I'm going</span></a>
+      <a class="card tile" href="#skills"><b>Skills</b><span>Tools and methods I use</span></a>
+      <a class="card tile" href="#projects"><b>Projects</b><span>7 case studies with code</span></a>
+      <a class="card tile" href="#certificates"><b>Certificates</b><span>SQL, statistics, ML</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about"><div class="wrap">
+  <div class="sec-h"><h2>About me</h2><span class="rule"></span></div>
+  <p class="lead">A little about me and where I'm heading.</p>
+  <div class="about">
+    <div class="card main">
+      <div class="me"><img src="../assets/me.jpg" alt="Lailya Mukhambetova"><div><div class="nm">Lailya Mukhambetova</div><div class="lc">Statistics &amp; Data Science · SDU · 3rd year</div></div></div>
+      <p>I'm Lailya, a third-year Statistics and Data Science student at SDU. I work with data from start to finish: I collect it myself from websites and open sources, clean it, organise it in databases, and analyse it with statistics and machine learning in Python and SQL.</p>
+      <p>The part I enjoy most is the engineering side: how data is stored, how it moves, and how a model becomes something people can actually use. That's why I'm heading towards data engineering. I'd love to build tools that don't just make life easier, but give people more room to be creative.</p>
+      <p>Right now I'm focused on growing technically, learning from experienced people whose work I admire and building strong habits for solving hard problems.</p>
+      <div class="quote">“If I had an endless lifetime, I'd happily spend all of it learning.”</div>
+      <p style="margin:0">Outside of university, you'll usually find me over a chessboard.</p>
+    </div>
+    <div class="card facts">
+      <dl>
+        <div><dt>Studying</dt><dd>BSc Statistics &amp; Data Science, SDU<br>2024–2028 (currently 3rd year)</dd></div>
+        <div><dt>Interested in</dt><dd>Data engineering, databases, statistical modelling, machine learning</dd></div>
+        <div><dt>Work in</dt><dd>Python, SQL, Power BI</dd></div>
+        <div><dt>Goal</dt><dd>Grow into an engineer who could work at a company like Google<span class="path" id="path" aria-hidden="true"><span class="pc">♙</span><span class="s"></span><i></i><i></i><i></i><i></i><i></i><i></i><span class="q">♕</span></span></dd></div>
+        <div><dt>Contact</dt><dd>lyailya.psmart@gmail.com<br><a href="https://t.me/Lailya5" target="_blank" rel="noopener">@Lailya5</a> on Telegram<br><a href="https://www.linkedin.com/in/%D0%BB%D1%8F%D0%B9%D0%BB%D1%8F-%D0%BC%D1%83%D1%85%D0%B0%D0%BC%D0%B1%D0%B5%D1%82%D0%BE%D0%B2%D0%B0-738531419/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<!-- SKILLS -->
+<section class="view" id="v-skills"><div class="wrap">
+  <div class="sec-h"><h2>Skills &amp; tools</h2><span class="rule"></span></div>
+  <p class="lead">Everything here comes from work shown in my projects. Click a blue skill to see where I used it.</p>
+  <div class="skills">
+    <div class="card sk"><h3>Languages</h3><div class="chips">
+      <button class="chip" data-k="python">Python</button><button class="chip" data-k="sql">SQL</button></div></div>
+    <div class="card sk"><h3>Data engineering</h3><div class="chips">
+      <button class="chip" data-k="scraping">Web scraping</button><button class="chip" data-k="sql">Database design &amp; normalization</button><button class="chip" data-k="cleaning">Data cleaning &amp; wrangling</button><button class="chip" data-k="merge">Merging data sources</button></div></div>
+    <div class="card sk"><h3>Statistics</h3><div class="chips">
+      <button class="chip" data-k="regression">Linear regression</button><button class="chip" data-k="logistic">Logistic regression</button><button class="chip" data-k="tests">Hypothesis testing</button><button class="chip" data-k="bayes">Bayesian inference</button><button class="chip" data-k="ts">Time series (ARIMA)</button></div></div>
+    <div class="card sk"><h3>Machine learning</h3><div class="chips">
+      <button class="chip" data-k="sklearn">scikit-learn</button><button class="chip" data-k="trees">Decision trees &amp; random forests</button><button class="chip" data-k="nn">Neural networks</button><button class="chip" data-k="nlp">Text features (TF-IDF)</button><button class="chip" data-k="eval">Model evaluation &amp; error analysis</button></div></div>
+    <div class="card sk"><h3>Visualization</h3><div class="chips">
+      <button class="chip" data-k="powerbi">Power BI</button><button class="chip" data-k="viz">matplotlib · seaborn · plotly</button></div></div>
+    <div class="card sk"><h3>Libraries &amp; tools</h3><div class="chips">
+      <button class="chip" data-k="cleaning">pandas</button><button class="chip" data-k="python">NumPy</button><button class="chip" data-k="statsmodels">statsmodels</button><button class="chip" data-k="scipy">SciPy</button><button class="chip" data-k="nn">scikit-learn MLP</button><button class="chip" data-k="scraping">BeautifulSoup</button><button class="chip" data-k="python">Jupyter / Colab</button><a class="chip gh" href="https://github.com/Lailya25" target="_blank" rel="noopener">Git &amp; GitHub ↗</a></div></div>
+  </div>
+</div></section>
+
+<!-- PROJECTS -->
+<section class="view" id="v-projects"><div class="wrap">
+  <div class="sec-h"><h2>Projects</h2><span class="rule"></span></div>
+  <p class="lead">Click a project to open its case study: question, data, method, result, key plot and code.</p>
+  <div class="fbar" id="fbar"></div>
+  <div class="projects" id="pgrid"></div>
+</div></section>
+
+<!-- CERTIFICATES -->
+<section class="view" id="v-certificates"><div class="wrap">
+  <div class="sec-h"><h2>Certificates</h2><span class="rule"></span></div>
+  <p class="lead">Click a certificate to see it full size.</p>
+  <div class="certs">
+    <div class="card cert" data-img="../assets/cert_sql.jpg"><img src="../assets/cert_sql.jpg" alt="SQL Fundamentals certificate"><div class="bd"><h3>SQL Fundamentals, with distinction</h3><p>Science of Apps · Dec 2026 · ID SOA-SQL-34KQ-43EZ</p><span class="badge">100% · TOP 2%</span></div></div>
+    <div class="card cert" data-img="../assets/cert_ibm-1.jpg"><img src="../assets/cert_ibm-1.jpg" alt="IBM Statistics for Data Science with Python certificate"><div class="bd"><h3>Statistics for Data Science with Python</h3><p>IBM · Coursera · <a href="https://coursera.org/verify/1BA829PQUSPV" target="_blank" rel="noopener">verify ↗</a></p></div></div>
+    <div class="card cert" data-img="../assets/cert_sklearn-1.jpg"><img src="../assets/cert_sklearn-1.jpg" alt="Scikit-Learn classification certificate"><div class="bd"><h3>Scikit-Learn for Machine Learning Classification Problems</h3><p>Coursera Project Network · <a href="https://coursera.org/verify/FC7N1T3E3Q8Y" target="_blank" rel="noopener">verify ↗</a></p></div></div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact"><div class="wrap">
+  <div class="card contact">
+    <div class="kicker" style="margin-bottom:10px">Contact</div>
+    <h2>Let's build something <em>useful.</em></h2>
+    <p>I'm open to internships and projects in data engineering, analytics and applied machine learning, and to conversations with people who love good engineering.</p>
+    <div class="btns">
+      <button class="btn dark" id="copymail">✉ Copy email</button>
+      <a class="btn" href="https://t.me/Lailya5" target="_blank" rel="noopener">Telegram @Lailya5</a>
+      <a class="btn" href="https://www.linkedin.com/in/%D0%BB%D1%8F%D0%B9%D0%BB%D1%8F-%D0%BC%D1%83%D1%85%D0%B0%D0%BC%D0%B1%D0%B5%D1%82%D0%BE%D0%B2%D0%B0-738531419/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="addr">lyailya.psmart@gmail.com</div>
+  </div>
+</div></section>
+
+<footer>© 2026 Lailya Mukhambetova</footer>
+
+<dialog id="dlg"><div class="md" id="mdc"></div></dialog>
+<div class="zoom" id="zoom"><img alt=""></div>
+<div class="toast" id="toast">Email copied ✓</div>
+
+<script>
+{
+const P=[
+{ id:"openalex", tag:"Regression · Python", title:"Where does a research paper live online?",
+  short:"I collected 10,000 open-access papers from the OpenAlex API and modelled how many websites host each one.",
+  thumb:"../assets/openalex_coefs.png", skills:["python","cleaning","regression","statsmodels","viz"], meta:["Python","API","OLS","statsmodels"],
+  q:"Some open-access papers are copied to many websites (publisher, repositories, PubMed Central, preprint servers) and some exist in only one place. Which characteristics of a paper go with wider hosting, and how well can a linear model predict it?",
+  d:"I collected the data myself from the public OpenAlex API: the 10,000 most-cited open-access works published in 2025 (50 pages × 200 records, with rate limiting and automatic retries). One row is one paper. I turned the 52 raw columns, many of them nested JSON, into 22 predictors. The target is <i>locations_count</i>, the number of web locations hosting the paper.",
+  m:"Multiple linear regression fitted by ordinary least squares, with scikit-learn for prediction and statsmodels for coefficients, confidence intervals and p-values. I used an 80/20 train/test split, checked multicollinearity with VIF, read residual and Q-Q plots, and compared the full model with a smaller 15-predictor model.",
+  r:"On unseen papers the model explains about 60% of the variation (test R² = 0.605, typical error ≈ 1 location). Team size, funding and the number of databases indexing a paper matter most. The smaller model works almost as well (R² = 0.601). The residuals are heavy-tailed, so the p-values are only approximate, and a count model is the natural next step.",
+  l:"The most demanding stage was data collection: paginated API requests, retry logic and flattening nested JSON fields into a clean table. Residual diagnostics showed where the OLS assumptions break down and how much weight the p-values can carry.",
+  fig:"../assets/openalex_pred.png", cap:"Actual vs predicted number of web locations on the test set. Points near the red line are predicted well.",
+  links:[["View notebook","../projects/openalex.html"],["Report (PDF)","../files/openalex_report.pdf"],["Data source: OpenAlex API ↗","https://api.openalex.org/works?filter=publication_year:2025,is_oa:true"]] },
+{ id:"mortality", tag:"Logistic regression · Python", title:"Which signs at admission predict hospital mortality?",
+  short:"Interpretable logistic regression on 9,105 seriously ill patients from the SUPPORT study, with leakage removed and odds ratios explained.",
+  thumb:"../assets/mortality_probs.png", skills:["python","cleaning","logistic","statsmodels","eval","viz"], meta:["statsmodels","odds ratios","VIF","regularization"],
+  q:"Using only information available when a seriously ill patient is admitted, which factors are linked to the patient dying during follow-up, and how accurately can we predict it?",
+  d:"The SUPPORT study (five U.S. medical centres, 1989–1994), from OpenML (id 46860): 9,105 patients and 47 variables. One row is one hospitalized adult. 68% died during follow-up.",
+  m:"I removed 15 columns that describe outcomes or later prognosis (hospital death, costs, physician survival estimates) to prevent data leakage, and checked collinearity with a correlation heatmap and VIF. Then I fitted logistic regression on a 70/30 stratified split, interpreted the odds ratios, compared regularization strengths C = 0.01, 1 and 100 with 5-fold cross-validation, and read the confusion matrix with death as the positive class.",
+  r:"The model classifies 73.5% of test patients correctly. Disease group is the strongest signal: multi-organ failure with cancer multiplies the odds of death by 5.4, and lung cancer by 4.0. Coma score (×1.59 per standard deviation) and age (×1.52 per SD) follow.",
+  l:"Removing leakage variables lowers headline accuracy but makes the model valid at the moment of admission. In a clinical setting, interpretable odds ratios are worth more than an extra point of accuracy.",
+  fig:"../assets/mortality_odds.png", cap:"Odds ratios on a log scale. Bars to the right of 1 raise the odds of death.",
+  links:[["View notebook","../projects/mortality.html"],["Data: OpenML 46860 ↗","https://www.openml.org/d/46860"]] },
+{ id:"flipkz", tag:"Web scraping · Data wrangling · Team", title:"Flip.kz: does a higher price mean a better book?",
+  short:"We scraped 7,600+ books from a Kazakhstani online store, cleaned the messy prices and discounts, and tested what drives price and popularity.",
+  thumb:"../assets/flip_genres.png", skills:["python","scraping","cleaning","merge","tests","regression","trees","sklearn","powerbi","viz"], meta:["BeautifulSoup","pandas","Random forest","Power BI"],
+  team:"Team project with Dana Beisbayeva, Tomiris Bakyt and Aizere Dauletbayeva.",
+  q:"How are books priced and discounted on flip.kz, one of Kazakhstan's largest online bookstores? Do ratings and popularity follow price, and which genres are under-supplied?",
+  d:"We scraped the flip.kz catalogue with requests and BeautifulSoup (pagination and rate limiting) across five genres: sci-fi, romance, action, manga &amp; comics and biography. That gave 7,617 books with 11 raw fields (title, price, discount, bonus, rating, reviews, publisher, year, cover, availability…). After cleaning we had 7,616 rows and 20 columns. We also joined them with a second source (loveread) by title, which matched 659 books.",
+  m:"Data wrangling: prices stored as text with non-breaking spaces and the ₸ sign, discounts like “-20%” or “No discount”, invalid years flagged rather than deleted, outliers checked, and new features (original price, savings, price tier, popularity score). Then three hypothesis tests, a cross-source gap analysis, and visual storytelling in matplotlib, seaborn, plotly and Power BI. Finally, a price model: linear regression and a random forest on genre, publisher, cover type, year, discount and availability, with every price-derived column (original price, savings, bonus, price tier) removed to prevent data leakage.",
+  r:"Price is not a signal of quality: its correlation with popularity is almost zero (r = −0.02). Budget books under 1,500 ₸ get the deepest discounts (15.8% on average) compared with 7.2% for books over 8,000 ₸. Hardcovers are rated slightly higher but are the least popular cover type, so that hypothesis was rejected. Detective fiction turned out to be the most under-supplied genre compared with reader demand. The leakage-free price model explains 35% of price variation (R² = 0.35, mean error ≈ 1,600 ₸). Cover type and the manga genre are the strongest predictors, so a large part of a book's price depends on things the catalogue doesn't record.",
+  l:"Most of the effort went into converting and validating raw text fields. Documenting each cleaning decision, for example flagging invalid years instead of deleting them, keeps the analysis transparent and reproducible. A perfect R² is a warning sign: tracing it back to price-derived features and removing them gave a weaker but valid model.",
+  fig:"../assets/flip_dashboard.png", cap:"Summary dashboard: price by cover type, price vs popularity, average price by year and rating by genre.",
+  links:[["View notebook","../projects/flipkz.html"],["Report (PDF)","../files/flipkz_report.pdf"],["Presentation (PDF)","../files/flipkz_presentation.pdf"],["Data sample (CSV, 300 rows)","../files/flipkz_sample.csv"]] },
+{ id:"bookworm", tag:"Web scraping · NLP · Team", title:"Bookworm: can a description reveal a book's genre?",
+  short:"We scraped 10,000 books from an online library, tested hypotheses, built a Power BI dashboard and trained a genre classifier.",
+  thumb:"../assets/bookworm_genres.png", skills:["python","scraping","cleaning","tests","scipy","ts","nn","nlp","sklearn","powerbi","viz"], meta:["BeautifulSoup","TF-IDF","Neural network","Power BI"],
+  team:"Team project (group “Bookworm”) with Tomiris Bakyt, Aizere Dauletbayeva and Tomiris Yerzatkhan.",
+  q:"What does the catalogue of a large Russian-language online library look like (genres, publishers, book length over time)? And can a model guess a book's genre from its description alone?",
+  d:"We scraped loveread.ec with requests and BeautifulSoup, going through up to 1,700 listing pages with checkpoints every 50 pages, until we had 10,000 books. One row is one book: title, genre, description, author, publisher, year, ISBN, pages and language. For the classifier we kept the 4 genre groups with at least 100 books each, which left 4,342 books. <b>Note:</b> the website has changed since spring 2026, so the scraper no longer runs, but the saved dataset reproduces every result.",
+  m:"Cleaning (Cyrillic suffixes, missing years filled from each author's median), feature engineering, then chi-square, ANOVA and proportion tests, and an ARIMA forecast of average page counts. For prediction: TF-IDF of the description (5,000 terms) plus numeric features, comparing a class-balanced logistic regression baseline with a two-layer neural network. Both were tuned with randomized search and cross-validation.",
+  r:"The neural network predicts the genre correctly for 88% of unseen books, compared with 85% for the baseline. Fantasy is the easiest genre (F1 = 0.94) and romance is the hardest (0.80). The tests also showed that fantasy books are significantly longer than ladies' detective novels.",
+  l:"Scraped sources are unstable, so keeping a raw snapshot and checkpointing the scraper is essential for reproducibility. Combining text features with numeric metadata gave a measurable improvement over a linear baseline.",
+  fig:"../assets/bookworm_cm.png", cap:"Confusion matrix of the neural network on the test set (rows = true genre, columns = predicted genre).",
+  links:[["View notebook","../projects/bookworm.html"],["Dataset (CSV)","../files/bookworm_dataset.csv"],["Report (PDF)","../files/bookworm_report.pdf"]] },
+{ id:"recurrence", tag:"Machine learning · Python", title:"Catching the cancer recurrences a model misses",
+  short:"The model scored 70% accuracy but missed 10 of 13 recurrences. I found out why and raised recall from 23% to 77%.",
+  thumb:"../assets/recurrence_lc.png", skills:["python","sklearn","logistic","trees","eval","viz"], meta:["scikit-learn","threshold tuning","class weights","error analysis"],
+  q:"When a model predicts whether breast cancer comes back, how many real recurrences does it miss, and what can be done about it?",
+  d:"Breast Cancer dataset from the UCI Machine Learning Repository (id 14): 286 patients, 9 clinical features (age, tumour size, involved lymph nodes, tumour grade, …), about 30% with recurrence. One row is one patient. Split 70/15/15 into 200 training, 43 validation and 43 test patients, stratified by outcome.",
+  m:"Imputation, scaling and one-hot encoding were fitted on the training data only, so nothing leaks from validation or test. I compared a majority-class baseline, logistic regression, a shallow decision tree and a random forest, read learning curves, tried regularization strengths and decision thresholds, studied every misclassified patient, and then applied class weighting.",
+  r:"Accuracy hid the real problem: the first model caught only 3 of 13 recurrences, and most errors were grade-3 tumours. With class weighting, validation recall rose from 23% to 77% and F1 doubled (0.32 → 0.65). On the untouched test set recall was 54%. That's lower, but honest, because each patient carries a lot of weight in a sample this small.",
+  l:"On imbalanced data, accuracy alone is misleading. Per-class recall and a case-by-case review of errors show where the model fails and which correction to apply.",
+  widget:true, fig:"../assets/recurrence_lc.png", cap:"Learning curves of logistic regression: both settle around 70–72%, a sign of high bias.",
+  links:[["View notebook","../projects/recurrence.html"],["Data: UCI repository ↗","https://archive.ics.uci.edu/dataset/14/breast+cancer"]] },
+{ id:"bayes", tag:"Bayesian statistics · R · Team", title:"Does short-term therapy beat a waitlist for depression?",
+  short:"A Bayesian re-analysis of a clinical trial, testing how much the conclusion depends on what we believed beforehand.",
+  thumb:"../assets/bayes_posterior.png", skills:["bayes","tests","viz"], meta:["R","priors","Monte Carlo","Gibbs sampling"],
+  team:"Team project (group 3) with Zhanar Muratova, Rustem Mustafin, Alpamys Kalym and Aigerim Zharkyn. <b>My part:</b> I designed and justified the Bayesian model (the three priors, the likelihood and the posterior) and checked that it matched the R output.",
+  q:"For adults with treatment-resistant depression, does 10 weeks of intensive short-term dynamic psychotherapy (ISTDP) lower negative affect more than staying on a waitlist? And how likely is the benefit to be large enough to matter in practice?",
+  d:"A 2025 randomized controlled trial from Tabriz, Iran (Heshmati, Wienicke &amp; Driessen), shared openly on OSF (CC BY 4.0). 86 adults were randomized, 75 completed the study (36 therapy, 39 waitlist). One row is one participant. The outcome is the change in PANAS-NA, a negative-affect questionnaire scored from 10 to 50.",
+  m:"A Normal–Normal Bayesian model for each group's mean change, fitted under three priors: weakly informative, literature-based (effect sizes from an earlier trial converted into questionnaire points) and skeptical (“therapy does almost nothing”). We confirmed the exact posteriors with 100,000 Monte Carlo draws, added a Gibbs sampler for unknown variance, ran posterior predictive checks, and did a sensitivity analysis for the 11 dropouts.",
+  r:"With the literature prior, therapy lowers negative affect by about 12 points more than the waitlist (95% interval −15.0 to −9.3). Even the skeptical prior still gives about −9 points. Under every prior the probability that the benefit is bigger than the 4.4-point threshold for a meaningful change is essentially 100%.",
+  l:"Running the analysis under several priors is a practical way to show that the conclusion comes from the data rather than from prior assumptions.",
+  fig:"../assets/bayes_posterior.png", cap:"Posterior of the treatment difference (therapy minus waitlist) under three priors. Values further left mean more benefit.",
+  links:[["View code","../projects/bayesian.html"],["Report (PDF)","../files/bayesian_report.pdf"],["Data on OSF ↗","https://doi.org/10.17605/OSF.IO/75PU8"]] },
+{ id:"triathlon", tag:"Databases · SQL · Team", title:"A database for a whole triathlon",
+  short:"A 14-table relational database for athletes, coaches, clubs, events, split times, penalties and sponsors, designed from the ERD up.",
+  thumb:"../assets/erd.png", skills:["sql"], meta:["SQL","ERD","3NF","JOINs"],
+  team:"Team project with Raibek Kanatov and Diyar Aibolatuly.",
+  q:"How do you store everything a triathlon competition produces (who races, for which club, under which coach, with which swim/bike/run times and penalties) so the data stays consistent and is easy to query?",
+  d:"A database designed from scratch: 14 tables, including bridge tables for many-to-many links (athletes ↔ clubs, events ↔ sponsors, events ↔ staff), filled with realistic sample data. One row of <i>Results</i> holds the five timed segments of one registration.",
+  m:"Entity-relationship modelling, normalization to third normal form, primary and foreign keys, composite keys on the bridge tables and NOT NULL constraints, followed by 35 demonstration queries with multi-table JOINs and aggregations.",
+  r:"The schema answers real questions in a single query, for example each athlete's total race time (summing five segments across three joined tables), which sponsors fund which events, and which venues have open water. All 35 queries run without errors.",
+  l:"Normalization and well-defined keys reduce redundancy and keep queries simple. Decisions made at the ERD stage determine how usable the database is later.",
+  fig:"../assets/erd.png", cap:"Entity-relationship diagram of the triathlon database.",
+  links:[["Schema, data & queries (SQL)","../files/triathlon_sql.html"],["ERD (PDF)","../files/triathlon_erd.pdf"],["Normalization (PDF)","../files/triathlon_normalization.pdf"]] }
+];
+
+/* ---- views ---- */
+const views=["home","about","skills","projects","certificates","contact"];
+const tabs=[...document.querySelectorAll('.tabs a')];
+let rainOn=true;
+function route(){
+  const h=location.hash.slice(1),v=views.includes(h)?h:"home";
+  views.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+  tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  window.scrollTo(0,0); rainOn=v==="home";
+  if(v==="home")countUp(); if(v==="about")walkPawn();
+}
+addEventListener('hashchange',route);
+
+/* ---- projects ---- */
+const grid=document.getElementById('pgrid');
+grid.innerHTML=P.map((p,i)=>`<article class="card pj" tabindex="0" data-id="${p.id}" data-skills="${p.skills.join(' ')}">
+  <div class="thumb" style="background-image:url('${p.thumb}')"><span class="num">0${i+1}</span></div>
+  <div class="bd"><div class="tag">${p.tag}</div><h3>${p.title}</h3><p>${p.short}</p><div class="meta">${p.meta.map(m=>`<span>${m}</span>`).join('')}</div></div><span class="open">open case study →</span></article>`).join('');
+grid.querySelectorAll('.pj').forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);
+  el.onclick=e=>{const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';el.appendChild(s);setTimeout(()=>s.remove(),800);setTimeout(()=>openP(p),170)};
+  el.onkeydown=e=>{if(e.key==='Enter')openP(p)}});
+
+const dlg=document.getElementById('dlg'),mdc=document.getElementById('mdc');
+function openP(p){
+  mdc.innerHTML=`<div class="md-top"><button class="md-close" aria-label="Close">×</button><div class="tag">${p.tag}</div><h3>${p.title}</h3>
+   <div class="md-links">${p.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
+   <div class="md-body">${p.team?`<div class="full team">👥 ${p.team}</div>`:''}
+   <div><h4>Question</h4><p>${p.q}</p></div><div><h4>Data</h4><p>${p.d}</p></div>
+   <div class="full"><h4>Method</h4><p>${p.m}</p></div><div class="full"><h4>Main result</h4><p>${p.r}</p></div>
+   ${p.widget?thrHTML():''}
+   <figure class="full"><img src="${p.fig}" alt="${p.cap}"><figcaption>${p.cap}</figcaption></figure>
+   <div class="full learned"><h4>What I learned</h4><p>${p.l}</p></div></div>`;
+  mdc.querySelector('.md-close').onclick=()=>dlg.close();
+  [...mdc.querySelectorAll('.md-body>*')].forEach((el,i)=>el.style.animationDelay=(0.12+i*0.09)+'s');
+  if(p.widget)initThr();
+  dlg.showModal(); mdc.scrollTop=0;
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* threshold widget: validation-set numbers from the notebook */
+const TH={0.3:{p:.5556,r:.7692,f:.6452,tp:10,fp:8},0.4:{p:.5455,r:.4615,f:.5,tp:6,fp:5},0.5:{p:.5,r:.2308,f:.3158,tp:3,fp:3},0.6:{p:.6667,r:.1538,f:.25,tp:2,fp:1}};
+const KEYS=[0.3,0.4,0.5,0.6];
+function thrHTML(){return `<div class="full thr"><h4>Try it: move the decision threshold</h4>
+ <input type="range" min="0" max="3" step="1" value="2" id="thrR" aria-label="Decision threshold">
+ <div class="row"><span>0.3 · wide net</span><span>0.4</span><span>0.5 · default</span><span>0.6 · strict</span></div>
+ <div class="pts" id="thrPts"></div>
+ <div class="bars"><span>Precision</span><div class="b"><i id="bp"></i></div><span id="vp"></span><span>Recall</span><div class="b r"><i id="br"></i></div><span id="vr"></span><span>F1</span><div class="b f"><i id="bf"></i></div><span id="vf"></span></div>
+ <div class="say" id="thrSay"></div></div>`}
+function initThr(){const r=document.getElementById('thrR'),pts=document.getElementById('thrPts');
+  const draw=()=>{const k=KEYS[r.value],d=TH[k];
+    pts.innerHTML=Array.from({length:13},(_,i)=>`<span class="pt ${i<d.tp?'hit':''}"></span>`).join('')+'<span style="width:12px"></span>'+Array.from({length:d.fp},()=>'<span class="pt fa"></span>').join('');
+    [['p','bp','vp'],['r','br','vr'],['f','bf','vf']].forEach(([m,b,v])=>{document.getElementById(b).style.width=(d[m]*100)+'%';document.getElementById(v).textContent=d[m].toFixed(2)});
+    document.getElementById('thrSay').innerHTML=`At threshold <b>${k}</b> the model catches <b style="color:var(--blue)">${d.tp} of 13</b> real recurrences (blue drops) and raises <b>${d.fp}</b> false alarm${d.fp>1?'s':''} (dashed circles).`};
+  r.oninput=draw;draw()}
+
+/* ---- skill → filtered projects ---- */
+const fbar=document.getElementById('fbar');
+function setFilter(k,label){
+  const cards=grid.querySelectorAll('.pj');
+  if(!k){cards.forEach(c=>c.classList.remove('dim'));fbar.innerHTML='';return}
+  let n=0;cards.forEach(c=>{const has=c.dataset.skills.split(' ').includes(k);c.classList.toggle('dim',!has);n+=has});
+  fbar.innerHTML=`Showing ${n} project${n!==1?'s':''} that use <span class="chip">${label}</span> <button class="x" id="clr">show all</button>`;
+  document.getElementById('clr').onclick=()=>setFilter(null);
+}
+document.querySelectorAll('button.chip[data-k]').forEach(c=>c.onclick=()=>{setFilter(c.dataset.k,c.textContent);location.hash='projects'});
+document.querySelector('.tabs a[href="#projects"]').addEventListener('click',()=>setFilter(null));
+
+/* ---- counters ---- */
+function countUp(){document.querySelectorAll('[data-count]').forEach(b=>{const t=+b.dataset.count,t0=performance.now();
+  (function f(now){const k=Math.min(1,(now-t0)/1300);b.textContent=Math.round(t*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)})(t0)})}
+
+
+/* ---- the pawn walks its small path and the queen lights up ---- */
+const path=document.getElementById('path'),pc=path.querySelector('.pc');let walking=false;
+function walkPawn(){if(walking)return;walking=true;path.classList.remove('done');pc.style.transform='translateX(0)';let s=0;
+  const step=()=>{s++;pc.style.transform=`translateX(${s*19.5}px)`;if(s<6)setTimeout(step,420);else setTimeout(()=>{path.classList.add('done');walking=false},400)};
+  setTimeout(step,900)}
+path.addEventListener('mouseenter',walkPawn);
+
+/* ---- certificates / email ---- */
+const zoom=document.getElementById('zoom');
+document.querySelectorAll('.cert').forEach(c=>c.onclick=e=>{if(e.target.closest('a'))return;zoom.querySelector('img').src=c.dataset.img;zoom.style.display='flex'});
+zoom.onclick=()=>zoom.style.display='none';
+document.getElementById('copymail').onclick=()=>{const t=document.getElementById('toast');
+  try{navigator.clipboard.writeText('lyailya.psmart@gmail.com').then(()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1500)},()=>{})}catch(e){}};
+
+/* ---- RAIN over the hero ---- */
+const hero=document.getElementById('hero'),cv=document.getElementById('rain'),cx=cv.getContext('2d'),flash=document.getElementById('flash');
+let W=0,H=0,drops=[];const DPR=Math.min(2,devicePixelRatio||1);
+const MODES={off:0,drizzle:60,rain:150,storm:320};let mode='drizzle',bits=[],rings=[],wind=0,tw=0,mx=-999,my=-999,umbrella=false;
+const mk=top=>{const z=Math.random();return{x:Math.random()*(W+200)-100,y:top?-Math.random()*H:Math.random()*H,z,len:8+z*18,v:5+z*9,w:.6+z*1.1}};
+function size(){const ow=W;W=hero.clientWidth;H=hero.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);if(W&&W!==ow)drops.forEach(d=>{d.x=Math.random()*(W+200)-100;d.y=Math.random()*H})}
+new ResizeObserver(size).observe(hero);size();
+function fill(){const n=MODES[mode];while(drops.length<n)drops.push(mk(false));drops.length=n}
+const splash=(x,y,n,pw)=>{for(let i=0;i<n;i++){const a=-Math.PI*Math.random(),s=(1+Math.random()*2.5)*pw;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}};
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;tw=((mx/W)-.5)*3});
+hero.addEventListener('pointerleave',()=>{mx=my=-999});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  rings.push({x,y,r:2,l:1},{x,y,r:2,l:1.25,d:8});splash(x,y,16,1.5)});
+document.querySelectorAll('.wx button[data-w]').forEach(b=>b.onclick=()=>{mode=b.dataset.w;document.querySelectorAll('.wx button[data-w]').forEach(x=>x.classList.toggle('on',x===b));hero.classList.toggle('storm',mode==='storm');fill()});
+document.getElementById('umb').onclick=function(){umbrella=!umbrella;this.classList.toggle('on',umbrella);hero.classList.toggle('umb',umbrella)};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){
+  if(rainOn&&W){
+    cx.clearRect(0,0,W,H);wind+=(tw-wind)*.02;const st=mode==='storm',push=st?2:0;cx.lineCap='round';
+    for(const d of drops){
+      if(!still){d.y+=d.v*(st?1.35:1);d.x+=wind*(.5+d.z)+push}
+      let hit=d.y>H;
+      if(umbrella&&mx>0){const dx=d.x-mx,dy=d.y-(my-8);if(dy<0&&dx*dx+dy*dy<44*44){hit=true;splash(d.x,d.y,2,.8)}}
+      if(hit){if(d.y>H&&Math.random()<.3)splash(d.x,H-2,2,.7);Object.assign(d,mk(true));continue}
+      cx.strokeStyle=`rgba(60,80,110,${.08+d.z*.24})`;cx.lineWidth=d.w;cx.beginPath();cx.moveTo(d.x,d.y);cx.lineTo(d.x-(wind+push)*1.6,d.y-d.len);cx.stroke()}
+    for(let i=bits.length-1;i>=0;i--){const s=bits[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.17;s.l-=.035;if(s.l<=0){bits.splice(i,1);continue}cx.fillStyle=`rgba(40,72,140,${s.l*.7})`;cx.fillRect(s.x,s.y,1.8,1.8)}
+    for(let i=rings.length-1;i>=0;i--){const r=rings[i];if(r.d){r.d--;continue}r.r+=2.2;r.l-=.018;if(r.l<=0){rings.splice(i,1);continue}
+      cx.strokeStyle=`rgba(44,86,214,${Math.min(1,r.l)*.5})`;cx.lineWidth=1.4;cx.beginPath();cx.ellipse(r.x,r.y,r.r,r.r*.45,0,0,Math.PI*2);cx.stroke()}
+    if(umbrella&&mx>0){cx.fillStyle='rgba(59,95,147,.12)';cx.strokeStyle='rgba(43,70,112,.55)';cx.lineWidth=1.4;cx.beginPath();cx.arc(mx,my-8,44,Math.PI,0);cx.closePath();cx.fill();cx.stroke();cx.beginPath();cx.moveTo(mx,my-8);cx.lineTo(mx,my+20);cx.arc(mx-4,my+20,4,0,Math.PI);cx.stroke()}
+    if(st&&!still&&Math.random()<.005){flash.style.opacity=.55;setTimeout(()=>flash.style.opacity=0,90);setTimeout(()=>{flash.style.opacity=.3;setTimeout(()=>flash.style.opacity=0,70)},190)}
+  }
+  requestAnimationFrame(frame)}
+fill();frame();route();
+}
+</script>
+</body>
+</html>
