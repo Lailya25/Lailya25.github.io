@@ -218,27 +218,41 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== v2: in-between, same grey-blue palette, projects stand out ===== */
-:root{--bg:#dfe6ee;--line:#cdd7e3;--blue:#3b5f93;--blue-d:#2b4670;--blue2:#e3eaf3}
-body{background:linear-gradient(180deg,#e6ecf2 0%,#dbe3ec 100%)}
-nav{background:#e6ecf2e8;border-bottom-color:#cdd7e3}
-.tabs a.on{background:transparent;color:var(--blue-d);box-shadow:inset 0 -2px 0 var(--blue);border-radius:0;font-weight:500}
-.tabs a:hover{background:#d3dce7}
-.hero{background:linear-gradient(170deg,#e9eef4 0%,#d3dde8 55%,#b9c7d7 100%)}
-.card{box-shadow:0 2px 8px #2b46700f}
-#v-projects{background:linear-gradient(180deg,#d3dce7,#c9d4e1)}
-#v-projects .lead{color:#3e4b5e}
-.pj{border:1px solid #c3cfdd;box-shadow:0 4px 14px #2b467014}
+/* ===== v2: light grey-blue base, bright open blue for highlights ===== */
+:root{--bg:#e4eaf1;--line:#cfd8e3;--blue:#2563eb;--blue-d:#1d4ed8;--blue2:#e7efff}
+body{background:linear-gradient(180deg,#e9eef4 0%,#dfe6ee 100%)}
+nav{background:#e9eef4e8;border-bottom-color:#cfd8e3}
+.logo b{color:var(--blue)}
+.tabs a.on{background:transparent;color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue);border-radius:0;font-weight:600}
+.tabs a:hover{background:#dbe4f0}
+.hero{background:linear-gradient(170deg,#eef2f7 0%,#d9e2ec 55%,#c2cfde 100%)}
+.hero h1 .sub{color:var(--blue)}
+.kicker{color:var(--blue-d)}
+.hstats{border-top-color:#9fb3cc}.hstats b{color:var(--blue)}
+.card{box-shadow:0 2px 8px #1d4ed80d}
+#v-projects{background:linear-gradient(180deg,#d6dfea,#cbd6e3)}
+.pj{border:1px solid #c3cfdd;box-shadow:0 4px 14px #1d4ed814}
 .pj .thumb{border:2px solid var(--blue);border-radius:8px;margin:12px 12px 0;height:160px}
-.pj .num{color:#3b5f9340}
-.pj:hover{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 18px 40px #2b467026}
+.pj .num{color:#2563eb40}
+.pj:hover{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 18px 40px #1d4ed826}
 .tile:hover,.cert:hover{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
-.pj .tag{color:var(--blue)}
-.pj .meta span{background:#e3eaf3;color:#3e4b5e}
+.pj .tag,.md-top .tag{color:var(--blue)}
+.pj .meta span{background:#e7efff;color:#1e3a8a}
+.sk h3,.md-body h4{color:var(--blue)}
+button.chip,a.chip{background:#eef3ff;border-color:#bcd0fb;color:#1e3a8a;text-decoration:none}
+button.chip:hover,a.chip:hover{background:var(--blue);border-color:var(--blue);color:#fff;text-decoration:none}
 .me img{box-shadow:0 0 0 2px var(--blue)}
-.btn.dark{background:var(--blue-d);border-color:var(--blue-d)}
-.btn.dark:hover{background:var(--blue)}
-.wx button.on{background:var(--blue-d)}
+.quote{border-left-color:var(--blue)}
+.btn.dark{background:var(--blue);border-color:var(--blue)}
+.btn.dark:hover{background:var(--blue-d)}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.dark:hover{color:#fff}
+.wx button.on{background:var(--blue)}
+.md-links a{background:#e7efff;color:var(--blue-d)}
+.md-links a:hover{background:var(--blue);color:#fff}
+.learned{background:#e7efff}
+.badge{background:var(--blue)}
+.path.done .q{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -326,7 +340,7 @@ nav{background:#e6ecf2e8;border-bottom-color:#cdd7e3}
     <div class="card sk"><h3>Visualization</h3><div class="chips">
       <button class="chip" data-k="powerbi">Power BI</button><button class="chip" data-k="viz">matplotlib · seaborn · plotly</button></div></div>
     <div class="card sk"><h3>Libraries &amp; tools</h3><div class="chips">
-      <span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">statsmodels</span><span class="chip">SciPy</span><span class="chip">TensorFlow / Keras</span><span class="chip">BeautifulSoup</span><span class="chip">Jupyter / Colab</span><span class="chip">Git &amp; GitHub</span></div></div>
+      <button class="chip" data-k="cleaning">pandas</button><button class="chip" data-k="python">NumPy</button><button class="chip" data-k="statsmodels">statsmodels</button><button class="chip" data-k="scipy">SciPy</button><button class="chip" data-k="nn">scikit-learn MLP</button><button class="chip" data-k="scraping">BeautifulSoup</button><button class="chip" data-k="python">Jupyter / Colab</button><a class="chip gh" href="https://github.com/Lailya25" target="_blank" rel="noopener">Git &amp; GitHub ↗</a></div></div>
   </div>
 </div></section>
 
@@ -375,7 +389,7 @@ nav{background:#e6ecf2e8;border-bottom-color:#cdd7e3}
 const P=[
 { id:"openalex", tag:"Regression · Python", title:"Where does a research paper live online?",
   short:"I collected 10,000 open-access papers from the OpenAlex API and modelled how many websites host each one.",
-  thumb:"../assets/openalex_coefs.png", skills:["python","cleaning","regression","viz"], meta:["Python","API","OLS","statsmodels"],
+  thumb:"../assets/openalex_coefs.png", skills:["python","cleaning","regression","statsmodels","viz"], meta:["Python","API","OLS","statsmodels"],
   q:"Some open-access papers are copied to many websites (publisher, repositories, PubMed Central, preprint servers) and some exist in only one place. Which characteristics of a paper go with wider hosting, and how well can a linear model predict it?",
   d:"I collected the data myself from the public OpenAlex API: the 10,000 most-cited open-access works published in 2025 (50 pages × 200 records, with rate limiting and automatic retries). One row is one paper. I turned the 52 raw columns, many of them nested JSON, into 22 predictors. The target is <i>locations_count</i>, the number of web locations hosting the paper.",
   m:"Multiple linear regression fitted by ordinary least squares, with scikit-learn for prediction and statsmodels for coefficients, confidence intervals and p-values. I used an 80/20 train/test split, checked multicollinearity with VIF, read residual and Q-Q plots, and compared the full model with a smaller 15-predictor model.",
@@ -385,7 +399,7 @@ const P=[
   links:[["View notebook","../projects/openalex.html"],["Report (PDF)","../files/openalex_report.pdf"],["Data source: OpenAlex API ↗","https://api.openalex.org/works?filter=publication_year:2025,is_oa:true"]] },
 { id:"mortality", tag:"Logistic regression · Python", title:"Which signs at admission predict hospital mortality?",
   short:"Interpretable logistic regression on 9,105 seriously ill patients from the SUPPORT study, with leakage removed and odds ratios explained.",
-  thumb:"../assets/mortality_probs.png", skills:["python","cleaning","logistic","eval","viz"], meta:["statsmodels","odds ratios","VIF","regularization"],
+  thumb:"../assets/mortality_probs.png", skills:["python","cleaning","logistic","statsmodels","eval","viz"], meta:["statsmodels","odds ratios","VIF","regularization"],
   q:"Using only information available when a seriously ill patient is admitted, which factors are linked to the patient dying during follow-up, and how accurately can we predict it?",
   d:"The SUPPORT study (five U.S. medical centres, 1989–1994), from OpenML (id 46860): 9,105 patients and 47 variables. One row is one hospitalized adult. 68% died during follow-up.",
   m:"I removed 15 columns that describe outcomes or later prognosis (hospital death, costs, physician survival estimates) to prevent data leakage, and checked collinearity with a correlation heatmap and VIF. Then I fitted logistic regression on a 70/30 stratified split, interpreted the odds ratios, compared regularization strengths C = 0.01, 1 and 100 with 5-fold cross-validation, and read the confusion matrix with death as the positive class.",
@@ -406,7 +420,7 @@ const P=[
   links:[["View notebook","../projects/flipkz.html"],["Report (PDF)","../files/flipkz_report.pdf"],["Presentation (PDF)","../files/flipkz_presentation.pdf"],["Data sample (CSV, 300 rows)","../files/flipkz_sample.csv"]] },
 { id:"bookworm", tag:"Web scraping · NLP · Team", title:"Bookworm: can a description reveal a book's genre?",
   short:"We scraped 10,000 books from an online library, tested hypotheses, built a Power BI dashboard and trained a genre classifier.",
-  thumb:"../assets/bookworm_genres.png", skills:["python","scraping","cleaning","tests","ts","nn","nlp","sklearn","powerbi","viz"], meta:["BeautifulSoup","TF-IDF","Neural network","Power BI"],
+  thumb:"../assets/bookworm_genres.png", skills:["python","scraping","cleaning","tests","scipy","ts","nn","nlp","sklearn","powerbi","viz"], meta:["BeautifulSoup","TF-IDF","Neural network","Power BI"],
   team:"Team project (group “Bookworm”) with Tomiris Bakyt, Aizere Dauletbayeva and Tomiris Yerzatkhan.",
   q:"What does the catalogue of a large Russian-language online library look like (genres, publishers, book length over time)? And can a model guess a book's genre from its description alone?",
   d:"We scraped loveread.ec with requests and BeautifulSoup, going through up to 1,700 listing pages with checkpoints every 50 pages, until we had 10,000 books. One row is one book: title, genre, description, author, publisher, year, ISBN, pages and language. For the classifier we kept the 4 genre groups with at least 100 books each, which left 4,342 books. <b>Note:</b> the website has changed since spring 2026, so the scraper no longer runs, but the saved dataset reproduces every result.",
