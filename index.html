@@ -120,10 +120,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:bala
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .sk{padding:22px}
+.soft{grid-column:1/-1}
 .sk h3{margin:0 0 12px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-d)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:14px var(--sans);padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#f6f8fc;color:var(--ink)}
 button.chip{cursor:pointer;transition:.2s;border-color:#c9d6ee;background:#eef3fd}
+a.chip{border-color:#c9d6ee;background:#eef3fd;color:var(--ink);text-decoration:none}
+a.chip:hover{border-color:var(--blue);color:#fff;background:var(--blue);text-decoration:none}
 button.chip:hover{border-color:var(--blue);color:#fff;background:var(--blue)}
 
 /* projects */
@@ -338,7 +341,9 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
     <div class="card sk"><h3>Visualization</h3><div class="chips">
       <button class="chip" data-k="powerbi">Power BI</button><button class="chip" data-k="viz">matplotlib · seaborn · plotly</button></div></div>
     <div class="card sk"><h3>Libraries &amp; tools</h3><div class="chips">
-      <span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">statsmodels</span><span class="chip">SciPy</span><span class="chip">TensorFlow / Keras</span><span class="chip">BeautifulSoup</span><span class="chip">Jupyter / Colab</span><span class="chip">Git &amp; GitHub</span></div></div>
+      <button class="chip" data-k="cleaning">pandas</button><button class="chip" data-k="python">NumPy</button><button class="chip" data-k="statsmodels">statsmodels</button><button class="chip" data-k="scipy">SciPy</button><button class="chip" data-k="nn">scikit-learn MLP</button><button class="chip" data-k="scraping">BeautifulSoup</button><button class="chip" data-k="python">Jupyter / Colab</button><a class="chip gh" href="https://github.com/Lailya25" target="_blank" rel="noopener">Git &amp; GitHub ↗</a></div></div>
+    <div class="card sk soft"><h3>Soft skills</h3><div class="chips">
+      <span class="chip">Teamwork: 4 team projects with 3–5 people</span><span class="chip">Presenting results: reports, slides, dashboards</span><span class="chip">Attention to detail</span><span class="chip">Analytical thinking &amp; problem solving</span><span class="chip">Self-directed learning</span></div></div>
   </div>
 </div></section>
 
@@ -389,7 +394,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
 const P=[
 { id:"openalex", tag:"Regression · Python", title:"Where does a research paper live online?",
   short:"I collected 10,000 open-access papers from the OpenAlex API and modelled how many websites host each one.",
-  thumb:"assets/openalex_coefs.png", skills:["python","cleaning","regression","viz"], meta:["Python","API","OLS","statsmodels"],
+  thumb:"assets/openalex_coefs.png", skills:["python","cleaning","regression","statsmodels","viz"], meta:["Python","API","OLS","statsmodels"],
   q:"Some open-access papers are copied to many websites (publisher, repositories, PubMed Central, preprint servers) and some exist in only one place. Which characteristics of a paper go with wider hosting, and how well can a linear model predict it?",
   d:"I collected the data myself from the public OpenAlex API: the 10,000 most-cited open-access works published in 2025 (50 pages × 200 records, with rate limiting and automatic retries). One row is one paper. I turned the 52 raw columns, many of them nested JSON, into 22 predictors. The target is <i>locations_count</i>, the number of web locations hosting the paper.",
   m:"Multiple linear regression fitted by ordinary least squares, with scikit-learn for prediction and statsmodels for coefficients, confidence intervals and p-values. I used an 80/20 train/test split, checked multicollinearity with VIF, read residual and Q-Q plots, and compared the full model with a smaller 15-predictor model.",
@@ -399,7 +404,7 @@ const P=[
   links:[["View notebook","projects/openalex.html"],["Report (PDF)","files/openalex_report.pdf"],["Data source: OpenAlex API ↗","https://api.openalex.org/works?filter=publication_year:2025,is_oa:true"]] },
 { id:"mortality", tag:"Logistic regression · Python", title:"Which signs at admission predict hospital mortality?",
   short:"Interpretable logistic regression on 9,105 seriously ill patients from the SUPPORT study, with leakage removed and odds ratios explained.",
-  thumb:"assets/mortality_probs.png", skills:["python","cleaning","logistic","eval","viz"], meta:["statsmodels","odds ratios","VIF","regularization"],
+  thumb:"assets/mortality_probs.png", skills:["python","cleaning","logistic","statsmodels","eval","viz"], meta:["statsmodels","odds ratios","VIF","regularization"],
   q:"Using only information available when a seriously ill patient is admitted, which factors are linked to the patient dying during follow-up, and how accurately can we predict it?",
   d:"The SUPPORT study (five U.S. medical centres, 1989–1994), from OpenML (id 46860): 9,105 patients and 47 variables. One row is one hospitalized adult. 68% died during follow-up.",
   m:"I removed 15 columns that describe outcomes or later prognosis (hospital death, costs, physician survival estimates) to prevent data leakage, and checked collinearity with a correlation heatmap and VIF. Then I fitted logistic regression on a 70/30 stratified split, interpreted the odds ratios, compared regularization strengths C = 0.01, 1 and 100 with 5-fold cross-validation, and read the confusion matrix with death as the positive class.",
@@ -420,7 +425,7 @@ const P=[
   links:[["View notebook","projects/flipkz.html"],["Report (PDF)","files/flipkz_report.pdf"],["Presentation (PDF)","files/flipkz_presentation.pdf"],["Data sample (CSV, 300 rows)","files/flipkz_sample.csv"]] },
 { id:"bookworm", tag:"Web scraping · NLP · Team", title:"Bookworm: can a description reveal a book's genre?",
   short:"We scraped 10,000 books from an online library, tested hypotheses, built a Power BI dashboard and trained a genre classifier.",
-  thumb:"assets/bookworm_genres.png", skills:["python","scraping","cleaning","tests","ts","nn","nlp","sklearn","powerbi","viz"], meta:["BeautifulSoup","TF-IDF","Neural network","Power BI"],
+  thumb:"assets/bookworm_genres.png", skills:["python","scraping","cleaning","tests","scipy","ts","nn","nlp","sklearn","powerbi","viz"], meta:["BeautifulSoup","TF-IDF","Neural network","Power BI"],
   team:"Team project (group “Bookworm”) with Tomiris Bakyt, Aizere Dauletbayeva and Tomiris Yerzatkhan.",
   q:"What does the catalogue of a large Russian-language online library look like (genres, publishers, book length over time)? And can a model guess a book's genre from its description alone?",
   d:"We scraped loveread.ec with requests and BeautifulSoup, going through up to 1,700 listing pages with checkpoints every 50 pages, until we had 10,000 books. One row is one book: title, genre, description, author, publisher, year, ISBN, pages and language. For the classifier we kept the 4 genre groups with at least 100 books each, which left 4,342 books. <b>Note:</b> the website has changed since spring 2026, so the scraper no longer runs, but the saved dataset reproduces every result.",
