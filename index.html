@@ -284,7 +284,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
     <div class="tiles">
       <a class="card tile" href="#about"><b>About</b><span>Who I am and where I'm going</span></a>
       <a class="card tile" href="#skills"><b>Skills</b><span>Tools and methods I use</span></a>
-      <a class="card tile" href="#projects"><b>Projects</b><span>7 case studies with code</span></a>
+      <a class="card tile" href="#projects"><b>Projects</b><span>8 case studies with code</span></a>
       <a class="card tile" href="#certificates"><b>Certificates</b><span>SQL, statistics, ML</span></a>
     </div>
   </div>
@@ -410,6 +410,17 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
 <script>
 {
 const P=[
+{ id:"childcare", tag:"Regression · Python · Team", title:"What makes childcare expensive?",
+  short:"A regression model of infant childcare prices in 35,375 US county-years (2008–2022), trained on the past and tested on the COVID years.",
+  thumb:"assets/childcare_states.png", skills:["python","cleaning","regression","statsmodels","sklearn","eval","viz"], meta:["OLS","Ridge & Lasso","statsmodels","Time split"],
+  team:"Team project (final project, Modern Regression Analysis) with Tomiris Bakyt.",
+  q:"One week of full-time infant care costs under $100 in some US counties and over $500 in others. Which county characteristics are linked to the price, how many dollars per week does each one add, and how accurately can we predict it?",
+  d:"The National Database of Childcare Prices from the US Department of Labor: prices from state market-rate surveys and county characteristics from the Census (ACS). One row is one county in one year. The raw file had 48,308 rows and 370 columns. We removed price columns that would leak the answer, state-level copies and near-duplicate measures, and kept 19 variables. Rows without a price were dropped rather than imputed, leaving 35,375 rows from 49 states.",
+  m:"We built the model block by block: a mean baseline, income only, all 14 predictors with state dummies, and finally an income × log(population) interaction built from centred variables. We split by time (train 2008–2019, test 2020–2022), so the model is judged on years it has never seen. Then we compared Ridge and Lasso, checked VIF and residual plots, and used standard errors clustered by state.",
+  r:"The final model cuts the test error by more than half: RMSE $68.7 → $31.8 per week, R² = 0.75. The state matters most: a county in Massachusetts or Washington costs about $137 per week more than a similar county in Alabama. Within a state, +$1,000 of income goes with +$1.04 per week, more in large counties. Trained on 2008–2019, the model underpredicts 2021–2022 by about $5 per week, so prices rose faster after COVID.",
+  l:"I learned that a simple correlation can point the wrong way: five predictors changed sign once income and state were held fixed. Splitting by time instead of at random also showed me how easy it is to make a test look better than it really is.",
+  fig:"assets/childcare_pred.png", cap:"Actual vs predicted weekly price on the test years 2020–2022. The model is accurate for typical counties and less precise for the most expensive ones.",
+  links:[["View notebook","projects/childcare.html"],["Notebook (.ipynb)","projects/childcare_regression.ipynb"],["Data: NDCP, US Department of Labor ↗","https://www.dol.gov/agencies/wb/topics/featured-childcare"]] },
 { id:"openalex", tag:"Regression · Python", title:"Where does a research paper live online?",
   short:"I collected 10,000 open-access papers from the OpenAlex API and modelled how many websites host each one.",
   thumb:"assets/openalex_coefs.png", skills:["python","cleaning","regression","statsmodels","viz"], meta:["Python","API","OLS","statsmodels"],
